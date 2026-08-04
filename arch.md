@@ -60,3 +60,23 @@ php bin/console make:migration
 ## Run migrations
 
 php bin/console doctrine:migrations:migrate
+
+## Create Controller
+
+php bin/console make:controller ProductController
+
+## Request flow
+
+HTTP Request
+      │
+      ▼
+ProductController
+      │
+      ▼
+ProductService
+      │
+      ▼
+ProductRepository
+      │
+      ▼
+PostgreSQL
