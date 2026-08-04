@@ -1,53 +1,69 @@
 <template>
+  <div>
+    <h1>Productos</h1>
 
-    <div>
+    <button @click="crearProducto">
+      Crear producto de prueba
+    </button>
 
-        <h1>Productos</h1>
+    <hr>
 
-        <button @click="loadProducts">
+    <button @click="loadProducts">
+      Actualizar lista
+    </button>
 
-            Actualizar
-
-        </button>
-
-        <pre>
-
-{{ products }}
-
-        </pre>
-
-    </div>
-
+    <pre>{{ products }}</pre>
+  </div>
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
+import productoService from '@/services/productoService'
 
-import { ref, onMounted } from "vue";
-
-import productoService from "@/services/productoService";
-
-const products = ref([]);
+const products = ref([])
 
 const loadProducts = async () => {
+  try {
+    const response = await productoService.getAll()
+    products.value = response.data
+  } catch (error) {
+    console.error(error)
+  }
+}
 
-    try {
+const crearProducto = async () => {
+  const producto = {
+    nombre: "iPhone 17 Pro",
+    descripcion: "Producto creado desde Vue",
+    sku: `IPH-${Date.now()}`,
+    precio: 5899.99,
+    cantidad: 20
+  }
 
-        const response = await productoService.getAll();
+  try {
+    await productoService.create(producto)
 
-        products.value = response.data;
+    alert("Producto creado correctamente")
 
-    } catch (error) {
+    await loadProducts()
 
-        console.error(error);
-
-    }
-
-};
+  } catch (error) {
+    console.error(error)
+    alert("Error creando producto")
+  }
+}
 
 onMounted(() => {
-
-    loadProducts();
-
-});
-
+  loadProducts()
+})
 </script>
+
+<style scoped>
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+</style>
